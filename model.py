@@ -1,7 +1,3 @@
-"""ClothNet: свой ResNet-подобный энкодер, написанный с нуля.
-
-Вход: картинка 3x224x224. Выход: L2-нормированный вектор длины EMB_DIM.
-"""
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -29,8 +25,6 @@ class ResBlock(nn.Module):
 
 
 class GeM(nn.Module):
-    """Generalized Mean Pooling — стандарт в задачах поиска по картинкам."""
-
     def __init__(self, p=3.0, eps=1e-6):
         super().__init__()
         self.p = nn.Parameter(torch.ones(1) * p)
@@ -45,15 +39,15 @@ class ClothNet(nn.Module):
     def __init__(self, emb_dim=128, width=32):
         super().__init__()
         w = width
-        self.stem = nn.Sequential(                       # 224 -> 56
+        self.stem = nn.Sequential(
             nn.Conv2d(3, w, 3, 2, 1, bias=False), nn.BatchNorm2d(w), nn.ReLU(inplace=True),
             nn.Conv2d(w, w, 3, 1, 1, bias=False), nn.BatchNorm2d(w), nn.ReLU(inplace=True),
             nn.MaxPool2d(3, 2, 1),
         )
-        self.stage1 = nn.Sequential(ResBlock(w, 2 * w, 1), ResBlock(2 * w, 2 * w, 1))          # 56
-        self.stage2 = nn.Sequential(ResBlock(2 * w, 4 * w, 2), ResBlock(4 * w, 4 * w, 1))      # 28
-        self.stage3 = nn.Sequential(ResBlock(4 * w, 8 * w, 2), ResBlock(8 * w, 8 * w, 1))      # 14
-        self.stage4 = nn.Sequential(ResBlock(8 * w, 16 * w, 2), ResBlock(16 * w, 16 * w, 1))   # 7
+        self.stage1 = nn.Sequential(ResBlock(w, 2 * w, 1), ResBlock(2 * w, 2 * w, 1))
+        self.stage2 = nn.Sequential(ResBlock(2 * w, 4 * w, 2), ResBlock(4 * w, 4 * w, 1))
+        self.stage3 = nn.Sequential(ResBlock(4 * w, 8 * w, 2), ResBlock(8 * w, 8 * w, 1))
+        self.stage4 = nn.Sequential(ResBlock(8 * w, 16 * w, 2), ResBlock(16 * w, 16 * w, 1))
         self.pool = GeM()
         self.neck = nn.BatchNorm1d(16 * w)
         self.head = nn.Linear(16 * w, emb_dim)
@@ -66,7 +60,6 @@ class ClothNet(nn.Module):
             elif isinstance(m, (nn.BatchNorm2d, nn.BatchNorm1d)):
                 nn.init.ones_(m.weight)
                 nn.init.zeros_(m.bias)
-        # последний BN в каждом блоке = 0: блок стартует как тождественный, обучение стабильнее
         for m in self.modules():
             if isinstance(m, ResBlock):
                 nn.init.zeros_(m.bn2.weight)

@@ -1,8 +1,3 @@
-"""Строит индекс каталога: векторы всех картинок из data/gallery.
-
-Запуск:  python build_index.py            (по умолчанию data/gallery)
-         python build_index.py --dir путь/к/каталогу
-"""
 import argparse
 from pathlib import Path
 

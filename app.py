@@ -1,8 +1,3 @@
-"""Веб-сайт: загружаешь фото — получаешь похожие вещи из каталога.
-
-Запуск:  uvicorn app:app --reload
-Открыть: http://127.0.0.1:8000
-"""
 import io
 import json
 from urllib.parse import quote
@@ -18,7 +13,6 @@ from search import Searcher
 app = FastAPI(title="ClothSearch")
 searcher = Searcher()
 
-# Необязательный файл с описанием товаров: {"item_id": {"title": ..., "url": ..., "price": ...}}
 META_PATH = C.ROOT / "data" / "catalog.json"
 META = json.loads(META_PATH.read_text(encoding="utf-8")) if META_PATH.exists() else {}
 ALLOWED = set(searcher.paths)

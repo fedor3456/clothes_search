@@ -1,9 +1,3 @@
-"""Обучение ClothNet с нуля: ArcFace + batch-hard triplet.
-
-Запуск:            python train.py
-Продолжить:        python train.py --resume checkpoints/clothnet_last.pt
-Быстрый тест:      python train.py --epochs 1
-"""
 import argparse
 import time
 

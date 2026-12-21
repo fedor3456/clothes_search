@@ -1,7 +1,3 @@
-"""Поиск похожей одежды по одному фото из консоли.
-
-Запуск:  python search.py фото.jpg --top 5
-"""
 import argparse
 
 import torch
@@ -26,7 +22,6 @@ class Searcher:
         q = self.model(x).float().cpu()
         sims = (self.embs @ q.T).squeeze(1)
         order = sims.argsort(descending=True).tolist()
-        # одна вещь = один результат (берём её лучшее фото)
         results, seen = [], set()
         for i in order:
             if self.items[i] in seen:

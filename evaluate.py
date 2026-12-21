@@ -1,9 +1,3 @@
-"""Оценка качества: Recall@K на парах query/gallery.
-
-Recall@K = доля запросов, у которых правильная вещь есть среди K ближайших.
-
-Запуск:  python evaluate.py
-"""
 import argparse
 
 import torch

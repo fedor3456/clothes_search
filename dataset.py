@@ -1,4 +1,3 @@
-"""Загрузка данных и PK-сэмплер для metric learning."""
 import random
 from pathlib import Path
 
@@ -33,7 +32,6 @@ def eval_transform(size=C.IMG_SIZE):
 
 
 def scan_folder(root):
-    """Возвращает список (путь, item_id) из структуры root/<item_id>/*.jpg"""
     root = Path(root)
     samples = []
     for d in sorted(p for p in root.iterdir() if p.is_dir()):
@@ -67,8 +65,6 @@ class ClothesDataset(Dataset):
 
 
 class PKSampler(Sampler):
-    """Каждый батч: P разных вещей по K фото. Нужен для batch-hard triplet loss."""
-
     def __init__(self, labels, p, k):
         self.p, self.k = p, k
         self.by_label = {}

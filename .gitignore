@@ -12,3 +12,5 @@ checkpoints/*.pt
 *.index
 data/raw/
 data/demo/
+*.pt
+data/catalog_df2/
