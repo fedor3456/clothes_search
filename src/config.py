@@ -1,7 +1,6 @@
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
-
+ROOT = Path(__file__).resolve().parent.parent
 TRAIN_DIR = ROOT / "data" / "train"
 QUERY_DIR = ROOT / "data" / "query"
 GALLERY_DIR = ROOT / "data" / "gallery"
